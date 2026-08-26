@@ -24,11 +24,13 @@ export class UI {
 
     async initEditor() {
         return new Promise((resolve) => {
-            require.config({ 
+            // 通过 globalThis 访问 Monaco loader 注入的 AMD require，便于测试替换
+            const amdRequire = globalThis.require;
+            amdRequire.config({
                 paths: { vs: 'node_modules/monaco-editor/min/vs' }
             });
-            
-            require(['vs/editor/editor.main'], () => {
+
+            amdRequire(['vs/editor/editor.main'], () => {
                 this.editor = monaco.editor.create(document.getElementById('editor'), {
                     value: [
                         'def fib(n):',
