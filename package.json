@@ -3,16 +3,23 @@
   "version": "1.0.0",
   "description": "A browser-based Python debugging environment using Pyodide",
   "main": "index.html",
+  "type": "module",
   "scripts": {
     "start": "serve .",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "vitest run",
+    "test:watch": "vitest watch",
+    "coverage": "vitest run --coverage"
   },
   "keywords": ["pyodide", "python", "debugger", "browser"],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "monaco-editor": "^0.44.0",
-    "serve": "^14.2.1"
+    "monaco-editor": "^0.55.0"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "@vitest/coverage-v8": "^3.2.4",
+    "jsdom": "^26.1.0",
+    "serve": "^14.2.1",
+    "vitest": "^3.2.4"
+  }
 }
