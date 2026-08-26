@@ -5,14 +5,25 @@
   "main": "index.html",
   "scripts": {
     "start": "serve .",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "vitest run",
+    "watch": "vitest",
+    "coverage": "vitest run --coverage"
   },
-  "keywords": ["pyodide", "python", "debugger", "browser"],
+  "keywords": [
+    "pyodide",
+    "python",
+    "debugger",
+    "browser"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
     "monaco-editor": "^0.44.0",
     "serve": "^14.2.1"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.1.11",
+    "jsdom": "^30.0.1",
+    "vitest": "^4.1.11"
+  }
 }
