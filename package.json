@@ -1,0 +1,18 @@
+{
+  "name": "p2r02021",
+  "version": "1.0.0",
+  "description": "A browser-based Python debugging environment using Pyodide",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["pyodide", "python", "debugger", "browser"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "monaco-editor": "^0.44.0",
+    "serve": "^14.2.1"
+  },
+  "devDependencies": {}
+}

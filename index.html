@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pyodide Python 调试器</title>
+    <script src="coi-serviceworker.js" data-reload="true"></script>
+    <link rel="stylesheet" href="style.css">
+    <!-- Monaco Editor -->
+    <script src="node_modules/monaco-editor/min/vs/loader.js"></script>
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="logo">Python Debugger (Pyodide)</div>
+            <div class="controls">
+                <button id="run-btn" title="运行代码 (F5)">▶ 运行</button>
+                <button id="debug-btn" title="开始调试 (Shift+F5)">🐞 调试</button>
+                <div class="debug-controls hidden">
+                    <button id="continue-btn" title="继续 (F8)">▶ 继续</button>
+                    <button id="step-over-btn" title="单步跳过 (F10)">↷ 跳过</button>
+                    <button id="step-into-btn" title="单步进入 (F11)">↴ 进入</button>
+                    <button id="step-out-btn" title="单步跳出 (Shift+F11)">↱ 跳出</button>
+                    <button id="stop-btn" title="停止调试">⏹ 停止</button>
+                </div>
+            </div>
+            <div id="status">正在加载 Pyodide...</div>
+        </header>
+
+        <main>
+            <div id="editor-container">
+                <div id="editor"></div>
+            </div>
+            <div id="sidebar">
+                <div class="sidebar-section">
+                    <h3>变量监视</h3>
+                    <div id="variables-list" class="list-container">
+                        <div class="empty-msg">未在调试状态</div>
+                    </div>
+                </div>
+                <div class="sidebar-section">
+                    <h3>调用堆栈</h3>
+                    <div id="call-stack" class="list-container">
+                        <div class="empty-msg">未在调试状态</div>
+                    </div>
+                </div>
+                <div class="sidebar-section">
+                    <h3>断点</h3>
+                    <div id="breakpoints-list" class="list-container">
+                        <div class="empty-msg">无断点</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="console">控制台输出</button>
+                <button class="tab-btn" data-tab="error">错误信息</button>
+            </div>
+            <div class="tab-content">
+                <div id="console-output" class="output-area"></div>
+                <div id="error-output" class="output-area hidden"></div>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>

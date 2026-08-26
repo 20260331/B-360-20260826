@@ -1,0 +1,234 @@
+:root {
+    --bg-color: #1e1e1e;
+    --sidebar-bg: #252526;
+    --border-color: #3c3c3c;
+    --text-color: #cccccc;
+    --accent-color: #007acc;
+    --header-bg: #323233;
+    --tab-active-bg: #1e1e1e;
+    --hover-bg: #2a2d2e;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    height: 100vh;
+    overflow: hidden;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+header {
+    background-color: var(--header-bg);
+    padding: 0 1rem;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo {
+    font-weight: bold;
+    color: #fff;
+}
+
+.controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+button {
+    background-color: transparent;
+    border: 1px solid transparent;
+    color: var(--text-color);
+    padding: 4px 10px;
+    cursor: pointer;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+button:hover {
+    background-color: var(--hover-bg);
+    border-color: var(--border-color);
+}
+
+button#run-btn { color: #4ec9b0; }
+button#debug-btn { color: #ce9178; }
+button#stop-btn { color: #f44747; }
+
+.debug-controls {
+    display: flex;
+    gap: 4px;
+    padding-left: 8px;
+    border-left: 1px solid var(--border-color);
+}
+
+.hidden {
+    display: none !important;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+}
+
+#editor-container {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+}
+
+#editor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+#sidebar {
+    width: 300px;
+    background-color: var(--sidebar-bg);
+    border-left: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.sidebar-section {
+    padding: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-section h3 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: #858585;
+    margin-bottom: 8px;
+}
+
+.list-container {
+    font-size: 0.9rem;
+}
+
+.empty-msg {
+    color: #666;
+    font-style: italic;
+    font-size: 0.8rem;
+}
+
+footer {
+    height: 200px;
+    background-color: var(--bg-color);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.tabs {
+    display: flex;
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tab-btn {
+    padding: 6px 15px;
+    border: none;
+    background: transparent;
+    color: #858585;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.tab-btn.active {
+    color: #fff;
+    background-color: var(--tab-active-bg);
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.tab-content {
+    flex: 1;
+    overflow: auto;
+    padding: 8px;
+    font-family: 'Consolas', 'Courier New', monospace;
+}
+
+.output-area {
+    white-space: pre-wrap;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+#error-output {
+    color: #f44747;
+}
+
+/* Variable styles */
+.var-item {
+    display: flex;
+    padding: 2px 0;
+}
+.var-name { color: #9cdcfe; margin-right: 5px; }
+.var-type { color: #4ec9b0; margin-right: 5px; font-size: 0.8rem; opacity: 0.8; }
+.var-value { color: #ce9178; }
+
+/* Status message */
+#status {
+    font-size: 0.8rem;
+    color: #858585;
+}
+
+/* Monaco Customizations */
+.breakpoint-glyph {
+    background: #f44747;
+    border-radius: 50%;
+    width: 12px !important;
+    height: 12px !important;
+    margin-left: 5px;
+}
+
+.debug-line-highlight {
+    background: rgba(255, 255, 0, 0.2);
+}
+
+.debug-arrow-glyph {
+    border-left: 10px solid #ffcc00;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    width: 0;
+    height: 0;
+    margin-left: 5px;
+}
+
+.breakpoint-item {
+    padding: 4px 8px;
+    font-size: 0.8rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.stack-frame {
+    padding: 4px 8px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.stack-frame:hover {
+    background-color: var(--hover-bg);
+}
